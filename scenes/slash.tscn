@@ -1,0 +1,108 @@
+[gd_scene load_steps=13 format=3 uid="uid://b28lvknnl48pk"]
+
+[ext_resource type="Texture2D" uid="uid://b0hpjiet8xisg" path="res://assets/playerSprites_ [version 1.0]/sword_ [iron].png" id="1_rkylg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3c2nd"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg1j7"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2dr4"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gu08y"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pim1l"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjeia"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fel2"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q08yp"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5t3io"]
+atlas = ExtResource("1_rkylg")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vtgmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3c2nd")
+}],
+"loop": true,
+"name": &"sword-idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_fg1j7")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_e2dr4")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_gu08y")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_pim1l")
+}],
+"loop": false,
+"name": &"sword-slash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_xjeia")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_0fel2")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_q08yp")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_5t3io")
+}],
+"loop": true,
+"name": &"sword-thrust",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkylg"]
+size = Vector2(12, 10)
+
+[node name="sword" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = -1
+rotation = 1.5707964
+scale = Vector2(0.5625, 0.5625)
+sprite_frames = SubResource("SpriteFrames_vtgmb")
+animation = &"sword-thrust"
+autoplay = "sword-idle"
+frame_progress = 0.32571247
+
+[node name="SwordHitbox" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_rkylg")
+
+[node name="SlashHitbox" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_rkylg")

@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://b4o5lcepaohlw"]
+
+[ext_resource type="Texture2D" uid="uid://c8bhoniv5ly0i" path="res://assets/New Piskel.png" id="1_5x5jn"]
+[ext_resource type="Script" uid="uid://cgdx8x130fisc" path="res://scenes/holyslash.gd" id="1_wq72d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq72d"]
+atlas = ExtResource("1_5x5jn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhymi"]
+atlas = ExtResource("1_5x5jn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eaehs"]
+atlas = ExtResource("1_5x5jn")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ettp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq72d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhymi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eaehs")
+}],
+"loop": true,
+"name": &"holyslash",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5x5jn"]
+size = Vector2(20, 29)
+
+[node name="holyslash" type="Node2D"]
+z_index = 8
+scale = Vector2(1.75, 1.75)
+script = ExtResource("1_wq72d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8ettp")
+animation = &"holyslash"
+autoplay = "holyslash"
+frame_progress = 0.47172964
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_5x5jn")
